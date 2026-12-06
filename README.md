@@ -11,25 +11,19 @@
     <img src="https://img.shields.io/badge/CSS-responsivo-1572B6?logo=css3&logoColor=white" alt="CSS responsivo" />
     <img src="https://img.shields.io/badge/API-iTunes_Search-000000?logo=apple&logoColor=white" alt="iTunes Search API" />
   </p>
+
+  <h3>
+    <a href="https://ssonora.netlify.app/">🎧 Acesse o Sonora: ssonora.netlify.app</a>
+  </h3>
+
+  <p>
+    <a href="https://ssonora.netlify.app/">
+      <img src="https://img.shields.io/badge/Deploy-Netlify-00C7B7?logo=netlify&logoColor=white" alt="Deploy na Netlify" />
+    </a>
+  </p>
 </div>
 
 ---
-
-## Sumário
-
-- [Sobre o projeto](#sobre-o-projeto)
-- [Telas](#telas)
-- [Funcionalidades](#funcionalidades)
-- [Tecnologias](#tecnologias)
-- [Como rodar](#como-rodar)
-- [De onde vêm os dados](#de-onde-vêm-os-dados)
-- [Estrutura de pastas](#estrutura-de-pastas)
-- [Decisões técnicas](#decisões-técnicas)
-- [Login com conta Spotify (opcional)](#login-com-conta-spotify-opcional)
-- [Scripts](#scripts)
-- [Publicação](#publicação)
-- [Próximos passos](#próximos-passos)
-- [Autora](#autora)
 
 ## Sobre o projeto
 
@@ -86,24 +80,6 @@ Não precisa de cadastro nem de backend: basta abrir e usar.
 - [Testing Library](https://testing-library.com/) + Jest para testes
 - Criado com [Create React App](https://create-react-app.dev/)
 
-## Como rodar
-
-Pré-requisito: [Node.js](https://nodejs.org/) 18 ou mais recente.
-
-```bash
-# 1. Clone o repositório
-git clone https://github.com/fabyolafc/Sonora.git
-cd Sonora
-
-# 2. Instale as dependências
-npm install
-
-# 3. Rode em modo de desenvolvimento
-npm start
-```
-
-Abra http://127.0.0.1:3000 no navegador.
-
 ## De onde vêm os dados
 
 O Sonora usa a **iTunes Search API**:
@@ -116,93 +92,5 @@ O Sonora usa a **iTunes Search API**:
 Por isso qualquer pessoa que abrir o site consegue buscar e ouvir, sem configurar nada.
 
 Os "Artistas populares" da página inicial vêm de `src/api-artists/artists.json`. Ao clicar em um deles, os dados completos são buscados na API.
-
-## Estrutura de pastas
-
-```
-src/
-├── api-artists/      lista de artistas em destaque da página inicial
-├── assets/           logo e capas dos cards de gênero
-├── componentes/      peças da interface
-│   ├── Header/         busca, voltar/avançar, login
-│   ├── Sidebar/        navegação e biblioteca (computador)
-│   ├── MobileNav/      navegação inferior (celular)
-│   ├── PlayerBar/      player de prévias
-│   ├── TrackList/      lista de músicas com curtir e adicionar à playlist
-│   ├── MediaCard/      cards de artista, álbum e playlist
-│   ├── PageHero/       topo das páginas de artista, álbum e playlist
-│   ├── GenreGrid/      cards de gênero
-│   ├── PremiumBanner/  faixa de boas-vindas no rodapé
-│   └── Status/         carregando, erro e títulos de seção
-├── context/          estado global
-│   ├── PlayerContext.js   fila, áudio, progresso e volume
-│   ├── LibraryContext.js  curtidas e playlists
-│   └── AuthContext.js     login opcional
-├── data/             categorias de gênero
-├── hooks/            useAsync (requisições com carregando/erro)
-├── pages/            Início, Busca, Artista, Álbum, Biblioteca, Playlist
-├── services/         comunicação com as APIs
-└── utils/            formatação de duração, saudação e plural
-```
-
-## Decisões técnicas
-
-- **Context API em vez de Redux:** são só três estados globais (player, biblioteca e login), e o Context resolve sem dependência extra.
-- **Um formato único para os dados:** cada serviço converte a resposta da API para o mesmo formato de música, artista e álbum. Assim, as telas não dependem de onde os dados vieram.
-- **Requisições sem corrida:** o hook `useAsync` ignora respostas antigas. Se você digitar rápido, só aparece o resultado da última busca. O player faz o mesmo ao trocar de música.
-- **Busca com atraso de 400 ms:** a busca só dispara quando você para de digitar, para não fazer uma requisição a cada tecla.
-- **Rolagem só no conteúdo:** a barra lateral e o player ficam fixos na tela, e só a área de conteúdo rola.
-- **Testes:** um teste confere se a página inicial carrega com a navegação e os artistas em destaque.
-
-## Login com conta Spotify (opcional)
-
-O código já vem pronto para conectar a uma conta Spotify. Com o login, você vê seus artistas mais ouvidos e suas playlists. Ele usa o fluxo *Authorization Code com PKCE*, que dispensa backend e client secret.
-
-Sem um Client ID configurado, o botão **Entrar** fica escondido e o Sonora usa só o iTunes.
-
-> **Atenção:** desde fevereiro de 2026, o Spotify exige que o dono do app tenha conta **Premium**. O modo de desenvolvimento também aceita no máximo 5 usuários cadastrados.
-
-Para ativar o login:
-
-1. Crie um app em https://developer.spotify.com/dashboard e marque **Web API**.
-2. Em **Redirect URIs**, adicione `http://127.0.0.1:3000/callback`. O Spotify não aceita `localhost`.
-3. Copie `.env.example` para `.env.local` e preencha:
-   ```
-   REACT_APP_SPOTIFY_CLIENT_ID=seu_client_id
-   ```
-4. Reinicie o `npm start`.
-
-## Scripts
-
-| Comando | O que faz |
-| --- | --- |
-| `npm start` | Servidor de desenvolvimento em http://127.0.0.1:3000 |
-| `npm test` | Roda os testes |
-| `npm run build` | Gera a versão de produção na pasta `build` |
-
-## Publicação
-
-O app é um site estático: dá para publicar em Vercel, Netlify ou GitHub Pages.
-
-- **Rotas:** o app usa rotas como `/artist/...`, então configure a hospedagem para mandar todas as rotas para o `index.html`.
-  - Na Netlify: crie o arquivo `public/_redirects` com a linha `/*  /index.html  200`.
-  - Na Vercel: isso já funciona sem configuração para projetos Create React App.
-- **Login (se usar):** adicione a URL publicada + `/callback` nas Redirect URIs do app no Spotify.
-
-## Próximos passos
-
-- [ ] Publicar o site e adicionar o link aqui
-- [ ] Mais testes (player, biblioteca e busca)
-- [ ] Reordenar músicas na playlist arrastando
-- [ ] Histórico de músicas tocadas recentemente
-- [ ] Modo aleatório e repetir no player
-
-## Autora
-
-Feito por **Fabyola Campos**.
-
-[![GitHub](https://img.shields.io/badge/GitHub-fabyolafc-181717?logo=github)](https://github.com/fabyolafc)
-
----
 
 Projeto de estudo, sem fins comerciais. A interface foi inspirada em apps de streaming de música. As prévias e capas pertencem aos seus detentores e são fornecidas pela iTunes Search API.
