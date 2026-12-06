@@ -1,70 +1,70 @@
-# Getting Started with Create React App
+# Spotifyy
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Clone do Spotify feito com React, iniciado na Imersão da Alura e ampliado com dados reais, player e biblioteca.
 
-## Available Scripts
+## Funcionalidades
 
-In the project directory, you can run:
+- **Busca em tempo real** de músicas, artistas e álbuns
+- **Páginas de artista e de álbum** com músicas populares e discografia
+- **Player** com prévias de 30 segundos: tocar/pausar, próxima/anterior, barra de progresso e volume
+- **Biblioteca**: curtir músicas e criar, renomear e excluir playlists (salvas no navegador)
+- **Login com Spotify** (opcional): mostra seus artistas mais ouvidos e suas playlists
+- **Layout responsivo**: barra lateral no desktop, navegação inferior e player compacto no celular
 
-### `npm start`
+## De onde vêm os dados
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Situação | Fonte |
+| --- | --- |
+| Sem login | [iTunes Search API](https://performance-partners.apple.com/search-api): gratuita, sem cadastro |
+| Com login no Spotify | [Spotify Web API](https://developer.spotify.com/documentation/web-api) |
+| Prévias de 30s | iTunes (o Spotify não envia mais prévias para apps novos) |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Assim o projeto funciona para qualquer visitante, mesmo sem conta.
 
-### `npm test`
+## Como rodar
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm start
+```
 
-### `npm run build`
+Abra http://127.0.0.1:3000.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Login com Spotify (opcional)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Sem um Client ID configurado, o botão **Entrar** fica escondido e o app usa só o iTunes.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Crie um app em https://developer.spotify.com/dashboard (marque **Web API**).
+2. Em **Redirect URIs**, adicione `http://127.0.0.1:3000/callback`.
+   O Spotify não aceita `localhost`, por isso use `127.0.0.1`.
+3. Copie `.env.example` para `.env.local` e preencha o Client ID:
+   ```
+   REACT_APP_SPOTIFY_CLIENT_ID=seu_client_id
+   ```
+4. Reinicie o `npm start` e clique em **Entrar**.
 
-### `npm run eject`
+O login usa o fluxo *Authorization Code com PKCE*, então não precisa de backend nem de client secret.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+> **Limites do modo desenvolvimento do Spotify (desde fev/2026):** o dono do app precisa ter Premium,
+> e só até 5 usuários cadastrados no painel do app conseguem entrar. Alguns endpoints, como
+> "top músicas do artista", não existem mais nesse modo; o projeto contorna isso com uma busca.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Estrutura
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```
+src/
+  services/    iTunes, Spotify e login (PKCE)
+  context/     estado global: login, player e biblioteca
+  pages/       Início, Busca, Artista, Álbum, Biblioteca, Playlist
+  componentes/ Sidebar, Header, PlayerBar, TrackList, cards...
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Scripts
 
-## Learn More
+- `npm start`: servidor de desenvolvimento
+- `npm test`: testes
+- `npm run build`: build de produção na pasta `build`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Ao publicar o site, adicione também a URL de produção + `/callback` nas Redirect URIs do app no Spotify.
+Em hospedagens estáticas, configure o redirecionamento de todas as rotas para `index.html`
+(o app usa rotas como `/artist/...`).

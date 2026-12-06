@@ -1,0 +1,222 @@
+.track-list__header,
+.track-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 4fr) minmax(0, 3fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+}
+
+.track-list__header.no-album,
+.track-row.no-album {
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+}
+
+.track-list__header {
+  height: 36px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.track-list__header span:first-child {
+  text-align: center;
+}
+
+.track-list__clock {
+  justify-self: end;
+  padding-right: 8px;
+}
+
+.track-row {
+  min-height: 56px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.track-row:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.track-row__index {
+  display: flex;
+  justify-content: center;
+}
+
+.track-row__number {
+  font-variant-numeric: tabular-nums;
+}
+
+.track-row__play {
+  display: none;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 14px;
+}
+
+.track-row:hover .track-row__number,
+.track-row:focus-within .track-row__number {
+  display: none;
+}
+
+.track-row:hover .track-row__play,
+.track-row:focus-within .track-row__play {
+  display: block;
+}
+
+.track-row.is-active .track-row__name,
+.track-row.is-active .track-row__number {
+  color: var(--green);
+}
+
+.track-row__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.track-row__title img {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.track-row__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.track-row__name,
+.track-row__artists,
+.track-row__album {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.track-row__name {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.track-row__artists a:hover,
+.track-row__album:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.track-row__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.track-row__actions .icon-btn {
+  opacity: 0;
+}
+
+.track-row:hover .icon-btn,
+.track-row:focus-within .icon-btn,
+.track-row .like-btn.is-liked {
+  opacity: 1;
+}
+
+.track-row__duration {
+  min-width: 44px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.like-btn.is-liked {
+  color: var(--green);
+}
+
+/* Add to playlist menu */
+.add-menu {
+  position: relative;
+}
+
+.add-menu__dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  max-height: 260px;
+  padding: 4px;
+  overflow-y: auto;
+  border-radius: 4px;
+  background-color: #282828;
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.5);
+}
+
+.add-menu__label {
+  padding: 10px 12px 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.add-menu__dropdown button {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--text);
+  font-size: 14px;
+  text-align: left;
+}
+
+.add-menu__dropdown button:hover {
+  background-color: #3e3e3e;
+}
+
+.add-menu__new {
+  border-top: 1px solid #3e3e3e !important;
+}
+
+/* Touch screens have no hover: show the actions all the time. */
+@media (hover: none) {
+  .track-row__actions .icon-btn {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .track-list__header {
+    display: none;
+  }
+
+  .track-row,
+  .track-row.no-album {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 4px 0;
+  }
+
+  .track-row__index,
+  .track-row__album,
+  .track-row__duration {
+    display: none;
+  }
+
+  /* On phones a tap on the song plays it. */
+  .track-row__title {
+    cursor: pointer;
+  }
+
+  .track-row__title img {
+    width: 48px;
+    height: 48px;
+  }
+}

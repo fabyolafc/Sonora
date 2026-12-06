@@ -1,0 +1,53 @@
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.genre-card {
+  position: relative;
+  aspect-ratio: 1.1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.genre-card span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  font-size: 22px;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.genre-card img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  border-radius: 4px;
+  transform: rotate(25deg) translate(18%, -2%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .genre-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .genre-card {
+    aspect-ratio: 1.7 / 1;
+  }
+
+  .genre-card span {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .genre-card img {
+    width: 40%;
+  }
+}
