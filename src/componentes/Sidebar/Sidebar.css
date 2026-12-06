@@ -22,7 +22,8 @@
 }
 
 .sidebar .logo img {
-  width: 80px;
+  width: 124px;
+  height: auto;
 }
 
 .sidebar__navigation ul {

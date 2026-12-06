@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faHome, faSearch, faGlobe, faBookOpen, faPlus, faHeart, faMusic,
 } from '@fortawesome/free-solid-svg-icons';
-import logoSpotify from '../../assets/icons/logo-spotify.png';
+import logo from '../../assets/icons/logo-sonora.svg';
 import { useLibrary } from '../../context/LibraryContext';
 import { pluralize } from '../../utils/format';
 import './Sidebar.css';
@@ -18,7 +18,7 @@ const Sidebar = () => {
     <aside className="sidebar">
       <nav className="sidebar__navigation">
         <Link to="/" className="logo">
-          <img src={logoSpotify} alt="Início" />
+          <img src={logo} alt="Sonora – início" />
         </Link>
         <ul>
           <li>

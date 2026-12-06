@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faChevronLeft, faChevronRight, faSearch, faXmark, faUser, faRightFromBracket,
 } from '@fortawesome/free-solid-svg-icons';
-import logoSpotify from '../../assets/icons/logo-spotify.png';
+import logo from '../../assets/icons/logo-sonora.svg';
 import { useAuth } from '../../context/AuthContext';
 import './Header.css';
 
@@ -63,7 +63,7 @@ const Header = () => {
       {/* Phones only: back button on inner pages, otherwise the logo */}
       {isHome ? (
         <Link to="/" className="header__logo">
-          <img src={logoSpotify} alt="Início" />
+          <img src={logo} alt="Sonora – início" />
         </Link>
       ) : (
         <button className="arrow header__back" onClick={() => navigate(-1)} aria-label="Voltar">
